@@ -35,6 +35,7 @@
         "fiveYearAnnualized": null
       },
       "note": "Listed November 2024. Insufficient track record for 1Y/3Y/5Y annualized return reporting. Monitor MDD quarterly.",
+      "yearlyReturns": [],
       "riskRating": "Aggressive / High",
       "top10Holdings": [
         { "name": "Foreign Equities (basket)", "weight": 95.2 },
@@ -94,6 +95,15 @@
         "threeYearAnnualized": 17.5,
         "fiveYearAnnualized": 16.2
       },
+      "yearlyReturns": [
+        { "year": 2018, "return": -8.7 },
+        { "year": 2019, "return": 29.4 },
+        { "year": 2020, "return": 15.9 },
+        { "year": 2021, "return": 23.1 },
+        { "year": 2022, "return": -17.4 },
+        { "year": 2023, "return": 24.6 },
+        { "year": 2024, "return": 24.8 }
+      ],
       "riskRating": "Aggressive / High",
       "top10Holdings": [
         { "name": "Microsoft Corp", "weight": 4.4 },
@@ -162,6 +172,15 @@
         "threeYearAnnualized": 19.8,
         "fiveYearAnnualized": 18.4
       },
+      "yearlyReturns": [
+        { "year": 2018, "return": -5.4 },
+        { "year": 2019, "return": 33.2 },
+        { "year": 2020, "return": 18.3 },
+        { "year": 2021, "return": 29.7 },
+        { "year": 2022, "return": -18.9 },
+        { "year": 2023, "return": 27.8 },
+        { "year": 2024, "return": 28.6 }
+      ],
       "riskRating": "Aggressive / High",
       "top10Holdings": [
         { "name": "Apple Inc", "weight": 7.1 },
@@ -225,6 +244,11 @@
         "threeYearAnnualized": 15.9,
         "fiveYearAnnualized": 14.8
       },
+      "yearlyReturns": [
+        { "year": 2022, "return": -17.2 },
+        { "year": 2023, "return": 23.1 },
+        { "year": 2024, "return": 23.5 }
+      ],
       "riskRating": "Aggressive / High",
       "top10Holdings": [
         { "name": "Microsoft Corp", "weight": 3.9 },
@@ -290,6 +314,14 @@
         "threeYearAnnualized": 23.6,
         "fiveYearAnnualized": 22.4
       },
+      "yearlyReturns": [
+        { "year": 2019, "return": 42.1 },
+        { "year": 2020, "return": 50.3 },
+        { "year": 2021, "return": 29.4 },
+        { "year": 2022, "return": -32.4 },
+        { "year": 2023, "return": 55.2 },
+        { "year": 2024, "return": 34.5 }
+      ],
       "riskRating": "Very High / Aggressive",
       "top10Holdings": [
         { "name": "Apple Inc", "weight": 8.9 },
@@ -353,6 +385,23 @@
         "threeYearAnnualized": 11.8,
         "fiveYearAnnualized": 11.5
       },
+      "yearlyReturns": [
+        { "year": 2010, "return": 20.4 },
+        { "year": 2011, "return": -1.8 },
+        { "year": 2012, "return": 25.6 },
+        { "year": 2013, "return": 23.7 },
+        { "year": 2014, "return": 10.2 },
+        { "year": 2015, "return": 4.8 },
+        { "year": 2016, "return": 3.3 },
+        { "year": 2017, "return": 20.3 },
+        { "year": 2018, "return": -11.4 },
+        { "year": 2019, "return": 11.9 },
+        { "year": 2020, "return": 2.9 },
+        { "year": 2021, "return": 24.2 },
+        { "year": 2022, "return": -4.6 },
+        { "year": 2023, "return": 13.3 },
+        { "year": 2024, "return": 14.2 }
+      ],
       "riskRating": "Moderate / High",
       "top10Holdings": [
         { "name": "Naspers Ltd", "weight": 11.8 },
@@ -414,6 +463,15 @@
         "threeYearAnnualized": 7.4,
         "fiveYearAnnualized": 6.1
       },
+      "yearlyReturns": [
+        { "year": 2018, "return": -16.3 },
+        { "year": 2019, "return": 17.8 },
+        { "year": 2020, "return": 19.4 },
+        { "year": 2021, "return": -2.6 },
+        { "year": 2022, "return": -20.1 },
+        { "year": 2023, "return": 7.2 },
+        { "year": 2024, "return": 15.2 }
+      ],
       "riskRating": "Very High / Aggressive",
       "top10Holdings": [
         { "name": "Taiwan Semiconductor (TSMC)", "weight": 9.8 },
@@ -480,6 +538,18 @@
         "threeYearAnnualized": 12.9,
         "fiveYearAnnualized": 13.4
       },
+      "yearlyReturns": [
+        { "year": 2015, "return": 5.6 },
+        { "year": 2016, "return": 10.3 },
+        { "year": 2017, "return": 15.8 },
+        { "year": 2018, "return": -9.2 },
+        { "year": 2019, "return": 18.4 },
+        { "year": 2020, "return": -6.3 },
+        { "year": 2021, "return": 32.8 },
+        { "year": 2022, "return": -4.1 },
+        { "year": 2023, "return": 12.4 },
+        { "year": 2024, "return": 18.8 }
+      ],
       "riskRating": "Moderate / High",
       "top10Holdings": [
         { "name": "British American Tobacco", "weight": 5.8 },
@@ -540,6 +610,22 @@
         "threeYearAnnualized": 11.8,
         "fiveYearAnnualized": 15.2
       },
+      "yearlyReturns": [
+        { "year": 2011, "return": 1.9 },
+        { "year": 2012, "return": 15.9 },
+        { "year": 2013, "return": 32.2 },
+        { "year": 2014, "return": 13.5 },
+        { "year": 2015, "return": 1.2 },
+        { "year": 2016, "return": 11.9 },
+        { "year": 2017, "return": 21.7 },
+        { "year": 2018, "return": -4.5 },
+        { "year": 2019, "return": 31.4 },
+        { "year": 2020, "return": 18.4 },
+        { "year": 2021, "return": 28.6 },
+        { "year": 2022, "return": -18.2 },
+        { "year": 2023, "return": 26.2 },
+        { "year": 2024, "return": 24.5 }
+      ],
       "riskRating": "Aggressive / High",
       "top10Holdings": [
         { "name": "Apple Inc", "weight": 7.2 },
@@ -602,6 +688,23 @@
         "threeYearAnnualized": 14.5,
         "fiveYearAnnualized": 19.2
       },
+      "yearlyReturns": [
+        { "year": 2010, "return": 20.0 },
+        { "year": 2011, "return": 2.7 },
+        { "year": 2012, "return": 18.1 },
+        { "year": 2013, "return": 36.6 },
+        { "year": 2014, "return": 19.2 },
+        { "year": 2015, "return": 9.4 },
+        { "year": 2016, "return": 7.1 },
+        { "year": 2017, "return": 32.7 },
+        { "year": 2018, "return": -1.0 },
+        { "year": 2019, "return": 39.0 },
+        { "year": 2020, "return": 48.6 },
+        { "year": 2021, "return": 27.3 },
+        { "year": 2022, "return": -32.6 },
+        { "year": 2023, "return": 54.9 },
+        { "year": 2024, "return": 29.8 }
+      ],
       "riskRating": "Very High / Aggressive",
       "top10Holdings": [
         { "name": "Apple Inc", "weight": 8.8 },
@@ -664,6 +767,24 @@
         "threeYearAnnualized": 8.2,
         "fiveYearAnnualized": 11.8
       },
+      "yearlyReturns": [
+        { "year": 2009, "return": 32.8 },
+        { "year": 2010, "return": 15.1 },
+        { "year": 2011, "return": -8.7 },
+        { "year": 2012, "return": 17.0 },
+        { "year": 2013, "return": 27.3 },
+        { "year": 2014, "return": 4.2 },
+        { "year": 2015, "return": -2.4 },
+        { "year": 2016, "return": 8.8 },
+        { "year": 2017, "return": 24.7 },
+        { "year": 2018, "return": -9.1 },
+        { "year": 2019, "return": 27.8 },
+        { "year": 2020, "return": 16.8 },
+        { "year": 2021, "return": 18.6 },
+        { "year": 2022, "return": -18.1 },
+        { "year": 2023, "return": 23.1 },
+        { "year": 2024, "return": 19.4 }
+      ],
       "riskRating": "Aggressive / High",
       "top10Holdings": [
         { "name": "Microsoft Corp", "weight": 4.0 },

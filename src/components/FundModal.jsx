@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { X, TrendingUp, Percent, Shield, ExternalLink, Info } from 'lucide-react';
 import { Chart, ArcElement, BarElement, CategoryScale, LinearScale, Tooltip, Legend, DoughnutController, BarController } from 'chart.js';
 import { formatCurrency, simulateFeeDrag, convertValue, RATES } from '../data/etfService.js';
+import PerformanceChart from './PerformanceChart.jsx';
 
 Chart.register(ArcElement, BarElement, CategoryScale, LinearScale, Tooltip, Legend, DoughnutController, BarController);
 
@@ -199,6 +200,15 @@ export default function FundModal({ etf, currency, onClose }) {
                 <p className="text-xl font-bold font-mono mt-1" style={{ color: item.color }}>{item.value}</p>
               </div>
             ))}
+          </div>
+
+          {/* Performance Chart */}
+          <div>
+            <div className="flex items-center gap-2 mb-3">
+              <TrendingUp className="w-4 h-4" style={{ color: '#00f2fe' }} />
+              <h3 className="text-sm font-semibold text-slate-200">Performance History</h3>
+            </div>
+            <PerformanceChart etf={etf} currency={currency} />
           </div>
 
           {/* Returns grid */}
