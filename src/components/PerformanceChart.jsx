@@ -15,6 +15,66 @@ Chart.register(LineController, LineElement, PointElement, LinearScale, CategoryS
 const PERIODS = ['1Y', '3Y', '5Y', 'Max'];
 
 /**
+ * Bottom stats row — mirrors the EasyEquities / Google Finance style metric grid:
+ * Open | High | Low | Mkt Cap | P/E | P/B | Dividend | Qtrly Div | 52-wk High | 52-wk Low
+ */
+function MarketMetricsRow({ metrics }) {
+  const sym = metrics.currency === 'USD' ? '$' : 'R';
+
+  function fmtPrice(v) {
+    if (v == null) return '—';
+    return `${sym}${Number(v).toLocaleString('en-ZA', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+  }
+  function fmtMktCap(m) {
+    if (m == null) return '—';
+    if (m >= 1000000) return `${sym}${(m / 1000000).toFixed(2)}T`;
+    if (m >= 1000) return `${sym}${(m / 1000).toFixed(1)}B`;
+    return `${sym}${m}M`;
+  }
+  function fmtRatio(v) {
+    if (v == null) return '—';
+    return Number(v).toFixed(2);
+  }
+
+  const stats = [
+    { label: 'Open',       value: fmtPrice(metrics.priceOpen) },
+    { label: 'High',       value: fmtPrice(metrics.week52High), sub: '52-wk', color: '#05ffa1' },
+    { label: 'Low',        value: fmtPrice(metrics.week52Low),  sub: '52-wk', color: '#f87171' },
+    { label: 'Mkt Cap',    value: fmtMktCap(metrics.marketCapMillions) },
+    { label: 'P/E Ratio',  value: fmtRatio(metrics.peRatio), color: metrics.peRatio ? (metrics.peRatio > 25 ? '#fbbf24' : '#00f2fe') : undefined },
+    { label: 'P/B Ratio',  value: fmtRatio(metrics.pbRatio) },
+    { label: 'Dividend',   value: fmtPrice(metrics.dividendPerShare), sub: 'per share' },
+    { label: 'Qtrly Div',  value: fmtPrice(metrics.qtrlyDivAmt), sub: 'per share' },
+  ];
+
+  return (
+    <div
+      className="px-5 py-3"
+      style={{ borderTop: '1px solid rgba(255,255,255,0.05)' }}
+    >
+      <p className="text-[9px] font-mono text-slate-600 uppercase tracking-widest mb-2">Market Metrics</p>
+      {metrics.note && (
+        <p className="text-[10px] font-mono text-amber-400/70 mb-2">⚠ {metrics.note}</p>
+      )}
+      <div className="grid grid-cols-4 gap-x-4 gap-y-2.5">
+        {stats.map(s => (
+          <div key={s.label}>
+            <p className="text-[9px] font-mono text-slate-500 uppercase tracking-widest leading-tight">{s.label}</p>
+            {s.sub && <p className="text-[8px] font-mono text-slate-600 leading-tight">{s.sub}</p>}
+            <p
+              className="text-sm font-bold font-mono mt-0.5"
+              style={{ color: s.color || '#94a3b8' }}
+            >
+              {s.value}
+            </p>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/**
  * Build a synthetic indexed growth series (base = 100) from yearlyReturns data.
  * Returns array of { label, value } where label is the year string.
  */
@@ -162,14 +222,19 @@ export default function PerformanceChart({ etf }) {
   if (!hasData) {
     return (
       <div
-        className="rounded-xl p-6 text-center"
-        style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.07)' }}
+        className="rounded-xl overflow-hidden"
+        style={{ background: 'rgba(10,13,20,0.7)', border: '1px solid rgba(255,255,255,0.07)' }}
       >
-        <p className="text-xs font-mono text-slate-600 uppercase tracking-widest">Performance Chart</p>
-        <p className="text-sm text-slate-500 mt-2">
-          Insufficient track record — chart data unavailable for{' '}
-          <span className="text-cyan-400 font-mono">{etf.ticker}</span>.
-        </p>
+        <div className="p-6 text-center">
+          <p className="text-xs font-mono text-slate-600 uppercase tracking-widest">Performance Chart</p>
+          <p className="text-sm text-slate-500 mt-2">
+            Insufficient track record — chart data unavailable for{' '}
+            <span className="text-cyan-400 font-mono">{etf.ticker}</span>.
+          </p>
+        </div>
+        {etf.marketMetrics && (
+          <MarketMetricsRow metrics={etf.marketMetrics} />
+        )}
       </div>
     );
   }
@@ -269,6 +334,11 @@ export default function PerformanceChart({ etf }) {
             })}
           </div>
         </div>
+      )}
+
+      {/* Market metrics bottom stats row */}
+      {etf.marketMetrics && (
+        <MarketMetricsRow metrics={etf.marketMetrics} />
       )}
     </div>
   );
